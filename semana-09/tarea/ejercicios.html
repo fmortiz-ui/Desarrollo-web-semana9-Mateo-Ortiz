@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Consumo y procesamiento de productos de Fake Store API."
+    >
+    <title>Tarea 9 | Productos de Fake Store API</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f3f5f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      .intro {
+        margin-bottom: 2rem;
+      }
+
+      .controls,
+      .summary,
+      .top-five,
+      .products {
+        margin-top: 1.5rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      label {
+        font-weight: 650;
+      }
+
+      select {
+        min-width: 210px;
+        padding: 0.65rem;
+        border: 1px solid #aeb8c9;
+        border-radius: 0.5rem;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+      }
+
+      .summary,
+      .top-five,
+      .product-card,
+      .message {
+        border: 1px solid #dce2ec;
+        border-radius: 0.75rem;
+        background: #fff;
+      }
+
+      .summary,
+      .top-five,
+      .message {
+        padding: 1rem 1.25rem;
+      }
+
+      .summary p,
+      .top-five p {
+        margin: 0.35rem 0;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 1rem;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 170px;
+        margin-bottom: 0.75rem;
+        object-fit: contain;
+      }
+
+      .product-card h3 {
+        margin: 0.25rem 0 0.75rem;
+        font-size: 1rem;
+      }
+
+      .product-card p {
+        margin: 0.25rem 0;
+      }
+
+      .message[hidden] {
+        display: none;
+      }
+
+      .error {
+        border-color: #c62828;
+        color: #8e1717;
+      }
+    </style>
+    <script type="module" src="js/ejercicios.js"></script>
+  </head>
+  <body>
+    <header class="intro">
+      <h1>Productos de Fake Store API</h1>
+      <p>
+        Ejercicios de consumo, adaptación, filtrado, ordenamiento y cálculo
+        usando datos de productos.
+      </p>
+    </header>
+
+    <main>
+      <p id="estado" class="message" role="status" aria-live="polite">
+        Cargando…
+      </p>
+
+      <section id="contenido" hidden aria-label="Resultados de productos">
+        <div class="controls">
+          <label for="filtro-categoria">Filtrar por categoría:</label>
+          <select id="filtro-categoria">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+
+        <section class="summary" aria-labelledby="resumen-titulo">
+          <h2 id="resumen-titulo">Resumen</h2>
+          <p id="resumen"></p>
+        </section>
+
+        <section class="top-five" aria-labelledby="top-titulo">
+          <h2 id="top-titulo">Top 5 por precio</h2>
+          <ol id="top-cinco"></ol>
+        </section>
+
+        <section class="products-section" aria-labelledby="productos-titulo">
+          <h2 id="productos-titulo">Productos</h2>
+          <div id="productos" class="products"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
